@@ -41,6 +41,7 @@ import {
   docker,
   kafka,
   redis,
+  dotneteshop,
   orchardcore,
   squidex,
   threejsLight,
@@ -165,6 +166,27 @@ const experiences = [
 ];
 
 const openSourceContributions = [
+  {
+    repo: "Dotnet/eShop",
+    repoApiUrl: "https://api.github.com/repos/dotnet/eShop",
+    languagesApiUrl: "https://api.github.com/repos/dotnet/eShop/languages",
+    pullApiUrl: "https://api.github.com/repos/dotnet/eShop/pulls/994",
+    pullRequestLink: "https://github.com/dotnet/eShop/pull/994",
+    title: "Remove stored credit card data",
+    description:
+      "Eliminated raw card storage in Ordering and Identity schemas, identity claims, logs & checkout by introducing an opaque payment token contract.",
+    image: dotneteshop,
+    fallback: {
+      stars: 11000,
+      additions: 1342,
+      deletions: 946,
+      changedFiles: 49,
+      language: "C#",
+      status: "Merged",
+      createdAt: "2026-06-07T04:45:57Z",
+      mergedAt: "2026-11-23T23:47:58Z",
+    },
+  },
   {
     repo: "OrchardCMS/OrchardCore",
     repoApiUrl: "https://api.github.com/repos/OrchardCMS/OrchardCore",

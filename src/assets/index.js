@@ -57,6 +57,7 @@ import scholarbridge from "./scholarbridge.png";
 import scholarbridgeDark from "./scholarbridge-dark.png";
 import stakeligames from "./stakeligames.png";
 import stakeligamesDark from "./stakeligames-dark.png";
+import dotneteshop from "./dotnet.png";
 import orchardcore from "./OrchardCore.png";
 import squidex from "./Squidex.png";
 
@@ -137,6 +138,7 @@ export {
   stakeligamesDark,
   orchardcore,
   squidex,
+  dotneteshop,
   cwc,
   terii,
   docker,
