@@ -5,10 +5,11 @@ import { DownloadCVMarquee } from "../Marquees/downloadCVMarquee";
 import { hero } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { ScrambledText } from "./ScrambledText";
-import { FaGithub, FaLinkedin, FaInstagram } from 'react-icons/fa';
-import codolio from "../assets/codolio.png";
+import { FaGithub, FaLinkedin } from 'react-icons/fa';
+import { SiLeetcode } from 'react-icons/si';
 import { FaMapMarkerAlt } from 'react-icons/fa';
 import { FiExternalLink } from 'react-icons/fi';
+import codolio from "../assets/codolio.png";
 import { useTheme } from "../context/ThemeContext";
 import { simpleFadeIn } from "../utils/motion"; 
 
@@ -82,8 +83,8 @@ const Hero = ({ onHeroLoaded }) => {
       <a href="https://github.com/Soumilgit" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
         <FaGithub className="text-black bg-white rounded-full p-[2px]" size={20} /> GitHub <FiExternalLink />
       </a>
-      <a href="https://codolio.com/profile/uQSHdtbA" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
-        <img src={codolio} alt="Codolio" className="w-5 h-5" /> Codolio <FiExternalLink />
+      <a href="https://leetcode.com/u/user9257Wi/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
+        <SiLeetcode className="text-[#FFA116]" size={20} /> LeetCode <FiExternalLink />
       </a>
       <a href="https://www.linkedin.com/in/soumilm30/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
         <FaLinkedin className="text-[#0A66C2]" size={20} /> LinkedIn <FiExternalLink />
@@ -95,6 +96,9 @@ const Hero = ({ onHeroLoaded }) => {
       title: "Social & More",
       content: (
         <div className="space-y-3">
+          <a href="https://codolio.com/profile/uQSHdtbA" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
+            <img src={codolio} alt="" className="w-5 h-5" /> Codolio <FiExternalLink />
+          </a>
           <button
             onClick={openX}
             className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200"
@@ -103,9 +107,6 @@ const Hero = ({ onHeroLoaded }) => {
               <i className="fa-brands fa-x-twitter text-xs"></i>
             </div> X <FiExternalLink />
           </button>
-          <a href="https://www.instagram.com/soumil_m.exe/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
-            <FaInstagram className="text-[#E4405F]" size={20} /> Instagram <FiExternalLink />
-          </a>
           <a href="https://maps.app.goo.gl/QLHqDchdPjH6bQdb8?g_st=ac" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
             <FaMapMarkerAlt className="text-red-600" size={20} /> Google Maps <FiExternalLink />
           </a>
