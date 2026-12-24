@@ -55,7 +55,7 @@ const Navbar = () => {
           /* Responsive spacing for Desktop Navbar & Title to give breathing room on tablet & mobile desktop views */
           @media (min-width: 1280px) {
             .desktop-navbar {
-              margin-right: 219.6px;
+              margin-right: 292.7px;
             }
             .navbar-title {
               padding-left: 8.65rem;

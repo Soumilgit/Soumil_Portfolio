@@ -31,13 +31,12 @@ A modern, interactive portfolio website showcasing my skills, projects, and expe
 ## Sections 
 
 1. **Hero** - Introduction with animated text, resume and info cards
-2. **About** - Overview
-3. **Work** - Experience timeline
-4. **Open Source** - Merged PRs and contributions
-5. **Heatmap** - GitHub contribution heatmap with side chevrons for small devices
-6. **Projects** - Featured work
-7. **Tech** - Categorized tech stack
-8. **Contact** - 3D computer and contact form
+2. **Work** - Experience timeline
+3. **Open Source** - Merged PRs and contributions
+4. **Heatmap** - GitHub contribution heatmap with side chevrons for small devices
+5. **Projects** - Featured work
+6. **Tech** - Categorized tech stack
+7. **Contact** - 3D computer and contact form
 
 ## Installation
 
@@ -68,18 +67,6 @@ To personalize this portfolio:
 2. Replace 3D model in `public/desktop_pc/`
 3. Adjust colors in `tailwind.config.cjs`, `src/index.css` and `src/styles.js`
 4. Add your own flavour in existing files under folders `Marquees`, `svg`, `utils` etc.
-
-## Recent Updates
-
- - **Dual-Theme Support (Light & Dark)**: Full implementation of light and dark mode toggles with customized CSS themes. Light mode includes a custom grayscale-processed aurora background and white-bg versions of images.
- - **Asset Preprocessing Script**: Python tool generates the light-mode aurora and other assets with contrast-aware grayscale mapping.
- - **Theme-Aware Media Assets**: Visuals across the portfolio load matching light/dark assets.
- - **ESM & SSR Interop Optimization**: Resolved production-minified React Error #130 crashes by introducing robust interop checks to handle double-default wrapped CommonJS libraries (`react-fast-marquee` and `react-github-calendar`) in ESM/Vite environments.
- - **Section Flow Synced**: Navigation follows the current order: About, Work, OSS, Heatmap, Projects, Tech, and Contact.
- - **Replacing GitHub icon in Projects with buttons for demo & repo**: Replaced the GitHub repository link - containing icon under Projects with 2 buttons each for demo & GitHub repo links with their respective icons.
- - **GitHub Activity Heatmap Layout & Indicators**: Restored standard horizontal overflow scrolling showing the full year's activity. Added viewport-triggered indicators (`>>` and `<<`) that blink and fade after 3 seconds on scroll entry, with the scrollbar hidden across all devices.
- - **Resume Cache Busting**: Appended dynamic timestamp parameters to the resume URL to prevent aggressive browser caching across devices.
-  - **Fixed a couple of vulnerabilities**: Resolved uncaught crash / prototype write, `fflate` DDoS, `browserslist` & `react-router-dom` vulnerabilities by updating versions of relevant packages. Also updated `source-map-js`, `basic-ftp`, `vercel`, and `ip-address` in the latest dependency commits.
 
 ## Performance
 
