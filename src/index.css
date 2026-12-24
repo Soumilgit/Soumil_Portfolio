@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -370,4 +368,10 @@ section:has(#certf) {
 /* Transiton skill label color to neon green on card/icon hover in both themes */
 .group:hover .skill-name {
   color: #37b54a !important;
+}
+
+@media (max-width: 768px) {
+  .hero-backdrop {
+    background-attachment: scroll !important;
+  }
 }

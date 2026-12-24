@@ -1,17 +1,16 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { styles } from "../styles";
 import { DownloadCVMarquee } from "../Marquees/downloadCVMarquee";
 import { hero } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { ScrambledText } from "./ScrambledText";
-import { FaGithub, FaLinkedin } from 'react-icons/fa';
-import { SiLeetcode } from 'react-icons/si';
-import { FaMapMarkerAlt } from 'react-icons/fa';
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { SiLeetcode, SiX } from "react-icons/si";
 import { FiExternalLink } from 'react-icons/fi';
-import codolio from "../assets/codolio.png";
-import { useTheme } from "../context/ThemeContext";
+import codolio from "../assets/codolio.webp";
+import kaggle from "../assets/kaggle.webp";
 import { simpleFadeIn } from "../utils/motion"; 
+import { ScrambledText } from "./ScrambledText";
 
 // DEFAULT_ASSETS moved to preprocessing script
 
@@ -22,28 +21,6 @@ const openX = () => {
 
 const Hero = ({ onHeroLoaded }) => {
   const { title, icon } = hero[0];
-  const [deviceType, setDeviceType] = useState('desktop');
-  const { isLightMode } = useTheme();
-
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth;
-      if (width < 768) {
-        setDeviceType('mobile');
-      } else if (width >= 768 && width <= 1194) {
-        setDeviceType('tablet');
-      } else {
-        setDeviceType('desktop');
-      }
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
 
   // 👇 Trigger callback when Hero loads
   useEffect(() => {
@@ -51,65 +28,63 @@ const Hero = ({ onHeroLoaded }) => {
       onHeroLoaded?.(true);
     }, 100);
     return () => clearTimeout(timeout);
-  }, []);
+  }, [onHeroLoaded]);
 
   const infoCards = [
     {
-      title: "Education & Passions",
+      title: "Find Me Online",
       content: (
-        <div className="space-y-2">
-          <p><span className="font-bold text-white">- Degree:</span> Computer Engineer</p>
-          <p><span className="font-bold text-white">- First Passion:</span> Web Dev</p>
-          <p><span className="font-bold text-white">- Second Passion:</span> AI-ML</p>
-          <p><span className="font-bold text-white">- Third Passion:</span> Algorithms</p>
+        <div className="space-y-3">
+          <a href="https://github.com/Soumilgit" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
+            <FaGithub className="text-black bg-white rounded-full p-[2px]" size={20} /> GitHub <FiExternalLink />
+          </a>
+          <a href="https://leetcode.com/u/user9257Wi/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
+            <SiLeetcode className="text-[#FFA116]" size={20} /> LeetCode <FiExternalLink />
+          </a>
+          <a href="https://www.linkedin.com/in/soumilm30/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
+            <FaLinkedin className="text-[#0A66C2]" size={20} /> LinkedIn <FiExternalLink />
+          </a>
         </div>
       )
     },
-    {
-      title: "Personal Info",
-      content: (
-        <div className="space-y-2">
-          <p className="text-gray-100">- DOB: 30 October 2004</p>
-          <p className="text-gray-100">- Mail: msoumil30@gmail.com</p>
-          <p className="text-gray-100">- Phone: 9405727673</p>
-          <p className="text-gray-100">- Hobby: Birdwatching</p>
-        </div>
-      )
-    },
-    {
-  title: "Find Me Online",
-  content: (
-    <div className="space-y-3">
-      <a href="https://github.com/Soumilgit" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
-        <FaGithub className="text-black bg-white rounded-full p-[2px]" size={20} /> GitHub <FiExternalLink />
-      </a>
-      <a href="https://leetcode.com/u/user9257Wi/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
-        <SiLeetcode className="text-[#FFA116]" size={20} /> LeetCode <FiExternalLink />
-      </a>
-      <a href="https://www.linkedin.com/in/soumilm30/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
-        <FaLinkedin className="text-[#0A66C2]" size={20} /> LinkedIn <FiExternalLink />
-      </a>
-    </div>
-  )
-},
     {
       title: "Social & More",
       content: (
         <div className="space-y-3">
           <a href="https://codolio.com/profile/uQSHdtbA" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
-            <img src={codolio} alt="" className="w-5 h-5" /> Codolio <FiExternalLink />
+            <img src={codolio} alt="" width="40" height="40" className="w-5 h-5" loading="lazy" decoding="async" /> Codolio <FiExternalLink />
           </a>
           <button
             onClick={openX}
             className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200"
           >
-            <div className="flex items-center justify-center w-5 h-5 bg-white rounded-full text-black">
-              <i className="fa-brands fa-x-twitter text-xs"></i>
-            </div> X <FiExternalLink />
+            <SiX className="text-white" size={20} /> X <FiExternalLink />
           </button>
-          <a href="https://maps.app.goo.gl/QLHqDchdPjH6bQdb8?g_st=ac" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
-            <FaMapMarkerAlt className="text-red-600" size={20} /> Google Maps <FiExternalLink />
+          <a href="https://www.kaggle.com/soumilmukhopadhyay" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#37b54a] transition-colors hover:underline font-semibold text-blue-200">
+            <img src={kaggle} alt="" width="20" height="20" className="w-5 h-5 object-contain" /> Kaggle <FiExternalLink />
           </a>
+        </div>
+      )
+    },
+    {
+      title: "Education & Passions",
+      content: (
+        <div className="space-y-2">
+          <p><span className="font-bold text-white">- Degree:</span> Computer Engineer</p>
+          <p><span className="font-bold text-white">- 1st Passion:</span> Problem Solving</p>
+          <p><span className="font-bold text-white">- 2nd Passion:</span> Mathematics</p>
+          <p><span className="font-bold text-white">- 3rd Passion:</span> Birdwatching</p>
+        </div>
+      )
+    },
+    {
+      title: "Engineering Focus",
+      content: (
+        <div className="space-y-2">
+          <p className="text-gray-100">- .NET and C# applications</p>
+          <p className="text-gray-100">- Full-stack React experiences</p>
+          <p className="text-gray-100">- AI-enabled products</p>
+          <p className="text-gray-100">- Open Source contributions</p>
         </div>
       )
     },
@@ -118,7 +93,7 @@ const Hero = ({ onHeroLoaded }) => {
   return (
     <section className="relative flex flex-col xl:flex-row h-auto justify-center items-center px-4 sm:px-8 bg-cover bg-center mt-12 md:mt-20 gap-8 md:gap-12 max-w-7xl mx-auto overflow-hidden">
       {/* Left Column - Profile and Main Info */}
-      <div className={`flex flex-col items-center ${deviceType === 'tablet' ? 'w-full' : 'xl:items-start w-full xl:w-2/5'} gap-6`}>
+      <div className="flex w-full flex-col items-center gap-6 xl:w-2/5 xl:items-start">
         {/* Profile Image */}
         <motion.div
           initial={{ opacity: 0, scale: 0.5 }}
@@ -129,32 +104,34 @@ const Hero = ({ onHeroLoaded }) => {
           <img 
             src={icon} 
             alt={title} 
+            width="224"
+            height="224"
             className="w-full h-full object-cover"
             loading="eager"
+            fetchpriority="high"
           />
         </motion.div>
 
         {/* Main Text */}
         <motion.h1
-  variants={simpleFadeIn(0.05, 0.1)} 
-  initial="hidden"
-  whileInView="show"
-  viewport={{ once: true, amount: 0.01 }}
-  className={`${styles.heroHeadText} h-[84px] overflow-hidden`}
->
-  <ScrambledText text="Hi! I'm" />
-</motion.h1>
+          variants={simpleFadeIn(0.05, 0.1)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.01 }}
+          className={`${styles.heroHeadText} h-[84px] overflow-hidden`}
+        >
+          <ScrambledText text="Hi! I'm" />
+        </motion.h1>
 
-<motion.p
-  variants={simpleFadeIn(0.1, 0.1)} 
-  initial="hidden"
-  whileInView="show"
-  viewport={{ once: true, amount: 0.01 }}
-  className={`${styles.heroSubText} text-white-100 mt-2 h-[30px] overflow-hidden`}
->
-  <ScrambledText text="Soumil Mukhopadhyay." />
-</motion.p>
-
+        <motion.p
+          variants={simpleFadeIn(0.05, 0.1)}
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, amount: 0.01 }}
+          className={`${styles.heroSubText} text-white-100 mt-2 h-[30px] overflow-hidden`}
+        >
+          <ScrambledText text="Soumil Mukhopadhyay." />
+        </motion.p>
 
         {/* Download Button */}
         <div className="mt-2 w-full flex justify-center xl:justify-start">
@@ -179,8 +156,8 @@ const Hero = ({ onHeroLoaded }) => {
       </div>
 
       {/* Right Column - Info Cards */}
-      <div className={`w-full ${deviceType === 'tablet' ? 'mt-8' : 'xl:w-3/5 xl:-ml-24 xl:pr-16'}`}>
-        <div className={`grid ${deviceType === 'mobile' ? 'grid-cols-1' : 'grid-cols-2'} gap-5`}>
+      <div className="w-full xl:w-3/5 xl:-ml-24 xl:pr-16">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {infoCards.map((card, index) => (
   <motion.div 
     key={index}

@@ -42,7 +42,11 @@ const ProjectCard = ({
           <img
             src={projectImage}
             alt={`${name} project preview`}
+            width="640"
+            height="460"
             className={`w-full h-full ${projectImageClass || "object-cover"} rounded-lg`}
+            loading="lazy"
+            decoding="async"
           />
         </div>
 
@@ -108,9 +112,6 @@ const Works = () => {
   viewport={{ once: true, amount: 0.01 }}
   className="mx-auto w-fit px-6 py-4 mt-10 bg-black/80 rounded-xl backdrop-blur-md"
 >
-  <p className={`${styles.sectionSubText} text-center text-[#37b54a]`}>
-    My Work
-  </p>
   <h2 className={`${styles.sectionHeadText} text-center text-white`}>
     Projects
   </h2>

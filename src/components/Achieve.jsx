@@ -2,22 +2,22 @@ import React from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import kaggle from "../assets/kaggle.png";
+import kaggle from "../assets/kaggle.webp";
 import { SectionWrapper } from "../hoc";
 import { achievements } from "../constants";
 import { textVariant, simpleFadeIn } from "../utils/motion"; // Use simpleFadeIn
 
-import cp from "../assets/cp.png";
-import cpLight from "../assets/cp-light.png";
-import googlecloud from "../assets/googlecloud.png";
-import googlecloudLight from "../assets/googlecloud-light.png";
+import cp from "../assets/cp.webp";
+import cpLight from "../assets/cp-light.webp";
+import googlecloud from "../assets/googlecloud.webp";
+import googlecloudLight from "../assets/googlecloud-light.webp";
 
-import cwc from "../assets/cwc.png";
-import cwcLight from "../assets/cwc-light.png";
+import cwc from "../assets/cwc.webp";
+import cwcLight from "../assets/cwc-light.webp";
 import { useTheme } from "../context/ThemeContext";
 import { terii } from "../assets";
-import emfinity from "../assets/emfinity-new.png";
-import emfinityOriginal from "../assets/company/emfinity.png";
+import emfinity from "../assets/emfinity-new.webp";
+import emfinityOriginal from "../assets/company/emfinity.webp";
 
 // Map images to achievements
 const icons = [cp, kaggle, googlecloud, cwc, terii, emfinity];
@@ -54,7 +54,7 @@ const AchievementCard = ({ index, name, description, link }) => {
       </a>
       
       <div className="w-20 h-20 bg-black rounded-full flex items-center justify-center p-3">
-        <img src={activeIcons[index]} alt={name} className="w-16 h-16 object-contain" />
+        <img src={activeIcons[index]} alt={name} width="64" height="64" className="w-16 h-16 object-contain" loading="lazy" decoding="async" />
       </div>
       
       <h3 className="text-[#37b54a] text-xl font-bold mt-4 text-center">

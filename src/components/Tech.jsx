@@ -13,11 +13,11 @@ const skillGroups = [
   },
   {
     title: "Web & Full Stack",
-    skills: ["HTML 5", "CSS 3", "TailWind", "React", "Next", "Node", ".NET"],
+    skills: ["HTML5", "CSS3", "Tailwind CSS", "React", "Next.js", "Node.js", ".NET"],
   },
   {
-    title: "AI, ML & Data",
-    skills: ["Python", "MySQL", "ChartJS", "Kafka", "Redis", "Streamlit"],
+    title: "Data & Analytics",
+    skills: ["MySQL", "Chart.js", "Kafka", "Redis", "Streamlit"],
   },
   {
     title: "Cloud & DevOps",
@@ -25,7 +25,7 @@ const skillGroups = [
   },
   {
     title: "Web3 & Platforms",
-    skills: ["Solidity", "Supabase", "Clerk", "ThreeJS"],
+    skills: ["Solidity", "Supabase", "Clerk", "Three.js"],
   },
 ];
 
@@ -58,8 +58,13 @@ const SkillGroup = ({ title, skills, index, isLast }) => {
             <div className="w-16 h-16 flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
               <img
                 src={isLightMode && skill.iconLight ? skill.iconLight : skill.icon}
-                alt={skill.name}
+                alt=""
+                aria-hidden="true"
+                width="48"
+                height="48"
                 className="h-12 w-12 object-contain"
+                loading="lazy"
+                decoding="async"
               />
             </div>
             <p className="mt-2 text-sm font-semibold leading-tight text-white/80 skill-name transition-colors duration-300">
@@ -83,9 +88,6 @@ const Tech = () => {
         viewport={{ once: true, amount: 0.01 }}
         className="mx-auto w-fit px-6 py-4 mt-6 bg-black bg-opacity-80 rounded-xl backdrop-blur-md"
       >
-        <p className={`${styles.sectionSubText} text-center text-white`}>
-          Technologies worked with
-        </p>
         <h2 className={`${styles.sectionHeadText} text-center text-white`}>
           Skillset
         </h2>

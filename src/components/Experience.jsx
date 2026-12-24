@@ -5,7 +5,7 @@ import { SectionWrapper } from "../hoc";
 import { textVariant, simpleFadeIn } from "../utils/motion"; 
 import { styles } from "../styles";
 import { useTheme } from "../context/ThemeContext";
-import emfinityNew from "../assets/emfinity-new.png";
+import emfinityNew from "../assets/emfinity-new.webp";
 import { meshcraftLight, marqueeDark, npcilDark, oneplayDark, edelweisslifelight } from "../assets";
 
 const ExperienceCard = ({ experience, index }) => {
@@ -39,7 +39,7 @@ const ExperienceCard = ({ experience, index }) => {
     >
       <div className="flex items-center gap-4">
         <div className="w-16 h-16 bg-black flex justify-center items-center rounded-full">
-          <img src={icon} alt={experience.company_name} className="w-30 h-30 object-contain" />
+          <img src={icon} alt={experience.company_name} width="128" height="128" className="w-16 h-16 object-contain" loading="lazy" decoding="async" />
         </div>
         <div>
           <h3 className="text-[#37b54a] text-2xl font-bold pb-1">{experience.title}</h3>
@@ -69,9 +69,6 @@ const Experience = () => {
   viewport={{ once: true, amount: 0.01 }}
         className="mx-auto w-fit px-6 py-4 mt-10 bg-black/80 rounded-xl backdrop-blur-md"
 >
-  <p className={`${styles.sectionSubText} text-center text-[#37b54a]`}>
-    What I have done so far
-  </p>
   <h2 className={`${styles.sectionHeadText} text-center text-white`}>
     Work Experience
   </h2>

@@ -43,7 +43,6 @@ import {
   redis,
   dotneteshop,
   orchardcore,
-  squidex,
   threejsLight,
   githubLight,
   awsLight,
@@ -54,10 +53,6 @@ import {
 } from "../assets";
 
 export const navLinks = [
-  {
-    id: "about",
-    title: "About",
-  },
   {
     id: "work",
     title: "Work",
@@ -100,7 +95,7 @@ const experiences = [
      date: "July 2026 - Present",
      points: [
        "Onboarded as a full-stack .NET engineer, configured development environments and agile workflows.",
-       "Building .NET portals like CMSs and Customer Portals using C#, MVC, CRUD, REST & RBAC.",
+       "Contributing to full-stack .NET development using C# & MVC alongside AI agent automations.",
      ],
 
   },
@@ -111,7 +106,7 @@ const experiences = [
      iconBg: "#E6DEDD",
      date: "April 2025 - August 2025",
      points: [
-       "Built entire website using Next.js, React, TypeScript, Three.js, TailWind & ShadCN across 7+ pages.",
+       "Built the website across 7+ pages using Next.js, React, TypeScript, Three.js, Tailwind CSS, and shadcn/ui.",
        "Building for 4+ sub-sections/sub-pages and resources, covering 5+ verticals responsively.",
      ],
 
@@ -198,31 +193,10 @@ const openSourceContributions = [
       "Resolved admin menu active state bugs by normalizing tenant URL prefixes and eliminating stale navigation hash fallbacks for SaaS environments.",
     image: orchardcore,
     fallback: {
-      stars: 8148,
+      stars: 8200,
       additions: 92,
       deletions: 2,
       changedFiles: 3,
-      language: "C#",
-      status: "Merged",
-      createdAt: "2026-06-07T06:13:46Z",
-      mergedAt: "2026-06-09T20:28:50Z",
-    },
-  },
-  {
-    repo: "Squidex/squidex",
-    repoApiUrl: "https://api.github.com/repos/Squidex/squidex",
-    languagesApiUrl: "https://api.github.com/repos/Squidex/squidex/languages",
-    pullApiUrl: "https://api.github.com/repos/Squidex/squidex/pulls/1323",
-    pullRequestLink: "https://github.com/Squidex/squidex/pull/1323",
-    title: "SQL OpenIddict login coverage",
-    description:
-      "Added shared EF OpenIddict regression coverage to verify token row saving without application reference, fixing the cannot login after setup issue.",
-    image: squidex,
-    fallback: {
-      stars: 2509,
-      additions: 51,
-      deletions: 0,
-      changedFiles: 1,
       language: "C#",
       status: "Merged",
       createdAt: "2026-06-07T06:13:46Z",
@@ -236,7 +210,7 @@ const projects = [
   {
     name: "SimulateRecruitAI",
     description:
-      "Tech stack: Next, NeonDB, Docker, Clerk, Stripe, Tailwind, JSON, Gemini AI, API routes & Radix UI; achieved 90+ sign-ups.",
+      "Built with Next.js, NeonDB, Docker, Clerk, Stripe, Tailwind CSS, Gemini AI, API routes, and Radix UI; achieved 90+ sign-ups.",
     tags: [
       {
         name: "next",
@@ -288,7 +262,7 @@ const projects = [
   {
     name: "StakeLiGames",
     description:
-      "On-chain staking protocol for LinkedIn Games on the Sepolia testnet, utilizing Next.js, TailWind, Python and Solidity.",
+      "On-chain staking protocol for LinkedIn Games on the Sepolia testnet, built with Next.js, Tailwind CSS, Python, and Solidity.",
     tags: [
       {
         name: "typescript",
@@ -314,7 +288,7 @@ const projects = [
   {
     name: "ScholarBridge",
     description:
-      "Full-stack scholarship platform utilizing the PERN stack, TailWind, Cloudflare R2, JWT + Bcrypt; scalable & auditable.",
+      "Full-stack scholarship platform using the PERN stack, Tailwind CSS, Cloudflare R2, JWT, and bcrypt; scalable and auditable.",
     tags: [
       {
         name: "postgres",
@@ -340,7 +314,7 @@ const projects = [
   {
     name: "Dhyan-Adhyaksh",
     description:
-      "Developed using React Native and Expo, useful for tracking one's meditation habits and keep a record with affirmations.",
+      "Built with React Native and Expo to track meditation habits, keep a record, and share affirmations.",
     tags: [
       {
         name: "react",
@@ -392,11 +366,11 @@ const projects = [
 
 const technologies = [
   {
-    name: "HTML 5",
+    name: "HTML5",
     icon: html,
   },
   {
-    name: "CSS 3",
+    name: "CSS3",
     icon: css,
   },
   {
@@ -408,7 +382,7 @@ const technologies = [
     icon: reactjs,
   },
   {
-    name: "TailWind",
+    name: "Tailwind CSS",
     icon: tailwind,
   },
   { name: "Docker", 
@@ -420,11 +394,11 @@ const technologies = [
   },
 
   {
-    name: "Node",
+    name: "Node.js",
     icon: nodejs,
   },
   {
-    name: "ThreeJS",
+    name: "Three.js",
     icon: threejs,
     iconLight: threejsLight,
   },
@@ -480,11 +454,11 @@ const technologies = [
     icon: postmanapi,
   },
   {
-    name: "ChartJS",
+    name: "Chart.js",
     icon: chart,
   },
   {
-    name: "Next",
+    name: "Next.js",
     icon: next,
   },
   {

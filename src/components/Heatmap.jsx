@@ -17,6 +17,7 @@ const Heatmap = () => {
 
   const [showLeft, setShowLeft] = useState(false);
   const [showRight, setShowRight] = useState(false);
+  const [shouldLoadCalendar, setShouldLoadCalendar] = useState(false);
 
   const theme = {
     // GitHub's exact official contribution graph colors
@@ -29,6 +30,7 @@ const Heatmap = () => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
+        setShouldLoadCalendar(true);
           const container = scrollRef.current;
           if (container) {
             const scrollLeft = container.scrollLeft;
@@ -220,17 +222,21 @@ const Heatmap = () => {
                 onScroll={handleScroll}
               >
                 <div className="w-max">
-                  <GitHubCalendar
-                    username="Soumilgit"
-                    blockSize={BLOCK_SIZE}
-                    blockMargin={BLOCK_MARGIN}
-                    blockRadius={4}
-                    fontSize={14}
-                    theme={theme}
-                    colorScheme={isLightMode ? "light" : "dark"}
-                    hideTotalCount={true}
-                    hideColorLegend={false}
-                  />
+                  {shouldLoadCalendar ? (
+                    <GitHubCalendar
+                      username="Soumilgit"
+                      blockSize={BLOCK_SIZE}
+                      blockMargin={BLOCK_MARGIN}
+                      blockRadius={4}
+                      fontSize={14}
+                      theme={theme}
+                      colorScheme={isLightMode ? "light" : "dark"}
+                      hideTotalCount={true}
+                      hideColorLegend={false}
+                    />
+                  ) : (
+                    <div className="min-h-[180px]" aria-hidden="true" />
+                  )}
                 </div>
               </div>
             </div>

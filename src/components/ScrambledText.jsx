@@ -39,7 +39,7 @@ export const ScrambledText = ({ text, className }) => {
     let interval;
     if (!isLoaded) {
       interval = setInterval(() => {
-        setScrambledText((prevText) => scrambleText(prevText));
+        setScrambledText(scrambleText(text));
       }, 0);
     }
 

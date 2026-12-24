@@ -6,7 +6,11 @@ const Ball = ({ imgUrl }) => {
       <img
         src={imgUrl}
         alt="tech icon"
+        width="96"
+        height="96"
         className="w-full h-full object-contain transition-transform duration-300 hover:scale-110"
+        loading="lazy"
+        decoding="async"
       />
     </div>
   );

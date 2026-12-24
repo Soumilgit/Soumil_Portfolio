@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import {
   CalendarDays,
@@ -49,9 +49,31 @@ const renderDescription = (contribution) => {
 
 const OpenSourceCard = ({ contribution, index }) => {
   const { isLightMode } = useTheme();
+  const cardRef = useRef(null);
+  const [shouldLoadStats, setShouldLoadStats] = useState(false);
   const [stats, setStats] = useState(contribution.fallback);
 
   useEffect(() => {
+    const card = cardRef.current;
+    if (!card) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadStats(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!shouldLoadStats) return;
+
     let isMounted = true;
 
     const loadGitHubStats = async () => {
@@ -103,12 +125,13 @@ const OpenSourceCard = ({ contribution, index }) => {
     return () => {
       isMounted = false;
     };
-  }, [contribution]);
+  }, [contribution, shouldLoadStats]);
 
   const mergedStatus = String(stats.status || "").toLowerCase() === "merged";
 
   return (
     <motion.div
+      ref={cardRef}
       variants={simpleFadeIn(index * 0.05, 0.1)}
       initial="hidden"
       whileInView="show"
@@ -124,7 +147,11 @@ const OpenSourceCard = ({ contribution, index }) => {
             <img
               src={contribution.image}
               alt={`${contribution.repo} logo`}
+              width="380"
+              height="380"
               className="w-full h-full object-contain p-4"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -198,9 +225,6 @@ const OpenSource = () => {
         viewport={{ once: true, amount: 0.01 }}
         className="mx-auto w-fit px-6 py-4 mt-10 bg-black/80 rounded-xl backdrop-blur-md"
       >
-        <p className={`${styles.sectionSubText} text-center text-[#37b54a]`}>
-          Contributions
-        </p>
         <h2 className={`${styles.sectionHeadText} text-center text-white`}>
           Open Source
         </h2>

@@ -1,90 +1,72 @@
 
-import app from "./app.png";
-import appLight from "./app-light.png";
-import web from "./web.png";
-import data from "./data.png";
-import problem from "./problemsolver.png";
-
 import menu from "./menu.svg";
 import close from "./close.svg";
-import html from "./tech/HTML5.png";
-import css from "./tech/CSS3.png";
-import python from "./tech/python_logo_icon_168886.png";
+import html from "./tech/HTML5.webp";
+import css from "./tech/CSS3.webp";
+import python from "./tech/python_logo_icon_168886.webp";
 
-import javascript from "./tech/javascript.png";
-import nodejs from "./tech/nodejs.png";
-import reactjs from "./tech/reactjs.png";
-import tailwind from "./tech/tailwind.png";
-import threejs from "./tech/threejs.png";
-import cpp from "./tech/cpp.png";
-import sql from "./tech/MySQL.png";
-import typescript from "./tech/typescript.png";
-import git from "./tech/git.png";
-import github from "./tech/github.png";
-import clerk from "./tech/clerk-removebg-preview.png";
-import solidity from "./tech/solidity-removebg-preview.png";
-import postmanapi from "./tech/Postman.png";
-import chart from "./tech/chart-removebg-preview.png";
-import aws from "./tech/aws.png";
-import next from "./tech/next.png"; 
-import supabase from "./tech/supabase-removebg-preview.png";
-import docker from "./tech/docker.png";
-import kafka from "./tech/kafka.png";
-import redis from "./tech/redis-icon.png";
-import csharp from "./tech/csharp.png";
-import dotnet from "./tech/dotnet.png";
-import streamlit from "./tech/Streamlit.png";
+import javascript from "./tech/javascript.webp";
+import nodejs from "./tech/nodejs.webp";
+import reactjs from "./tech/reactjs.webp";
+import tailwind from "./tech/tailwind.webp";
+import threejs from "./tech/threejs.webp";
+import cpp from "./tech/cpp.webp";
+import sql from "./tech/MySQL.webp";
+import typescript from "./tech/typescript.webp";
+import git from "./tech/git.webp";
+import github from "./tech/github.webp";
+import clerk from "./tech/clerk-removebg-preview.webp";
+import solidity from "./tech/solidity-removebg-preview.webp";
+import postmanapi from "./tech/Postman.webp";
+import chart from "./tech/chart-removebg-preview.webp";
+import aws from "./tech/aws.webp";
+import next from "./tech/next.webp";
+import supabase from "./tech/supabase-removebg-preview.webp";
+import docker from "./tech/docker.webp";
+import kafka from "./tech/kafka.webp";
+import redis from "./tech/redis-icon.webp";
+import csharp from "./tech/csharp.webp";
+import dotnet from "./tech/dotnet.webp";
+import streamlit from "./tech/Streamlit.webp";
 
-import emfinity from "./company/emfinity.png";
-import npcil from "./company/npcil.png";
-import npcilDark from "./company/npcil-dark.png";
-import meshcraft from "./company/meshcraft.png";
-import meshcraftLight from "./company/meshcraft-light.png";
-import marquee from "./company/marquee.png";
-import marqueeDark from "./company/marquee-dark.png";
-import oneplay from "./company/oneplay.png";
-import oneplayDark from "./company/oneplay-dark.png";
-import edelweisslife from "./company/edelweisslifeinsurance.png";
+import emfinity from "./company/emfinity.webp";
+import npcil from "./company/npcil.webp";
+import npcilDark from "./company/npcil-dark.webp";
+import meshcraft from "./company/meshcraft.webp";
+import meshcraftLight from "./company/meshcraft-light.webp";
+import marquee from "./company/marquee.webp";
+import marqueeDark from "./company/marquee-dark.webp";
+import oneplay from "./company/oneplay.webp";
+import oneplayDark from "./company/oneplay-dark.webp";
+import edelweisslife from "./company/edelweisslifeinsurance.webp";
 
-import boblob from "./boblob.png";
-import boblobDark from "./boblob-dark.png";
-import jasder from "./jasder.png";
-import jasderLight from "./jasder-light.png";
-import smack from "./smack.png";
-import smackLight from "./smack-light.png";
-import missing from "./missing.png";
-import scholarbridge from "./scholarbridge.png";
-import scholarbridgeDark from "./scholarbridge-dark.png";
-import stakeligames from "./stakeligames.png";
-import stakeligamesDark from "./stakeligames-dark.png";
-import dotneteshop from "./dotnet.png";
-import orchardcore from "./OrchardCore.png";
-import squidex from "./Squidex.png";
+import boblob from "./boblob.webp";
+import boblobDark from "./boblob-dark.webp";
+import jasder from "./jasder.webp";
+import jasderLight from "./jasder-light.webp";
+import smack from "./smack.webp";
+import smackLight from "./smack-light.webp";
+import missing from "./missing.webp";
+import scholarbridge from "./scholarbridge.webp";
+import scholarbridgeDark from "./scholarbridge-dark.webp";
+import stakeligames from "./stakeligames.webp";
+import stakeligamesDark from "./stakeligames-dark.webp";
+import dotneteshop from "./dotnet.webp";
+import orchardcore from "./OrchardCore.webp";
 
-import googlecloud from "./googlecloud.png";
-import cp from "./cp.png";
-import jsi from "./jsi.png";
-import oods from "./oods.png";
-import postman from "./postman.png";
-import githubo from "./githubo.png";
-import mypic from "./mypic.png";
+import githubo from "./githubo.webp";
+import mypic from "./mypic.webp";
 
-import cwc from "./cwc.png";
-import terii from "./tech/terii-removebg-preview.png";
+import terii from "./tech/terii-removebg-preview.webp";
 
-import threejsLight from "./tech/threejs-light.png";
-import githubLight from "./tech/github-light.png";
-import awsLight from "./tech/aws-light.png";
-import kafkaLight from "./tech/kafka-light.png";
-import edelweisslifelight from "./company/edelweisslifeinsurance-light.png";
+import threejsLight from "./tech/threejs-light.webp";
+import githubLight from "./tech/github-light.webp";
+import awsLight from "./tech/aws-light.webp";
+import kafkaLight from "./tech/kafka-light.webp";
+import edelweisslifelight from "./company/edelweisslifeinsurance-light.webp";
 
 
 export {
-  app,
-  appLight,
-  web,
-  data,
-  problem,
   menu,
   close,
   html,
@@ -111,11 +93,6 @@ export {
   smack,
   smackLight,
   typescript,
-  googlecloud,
-  cp,
-  jsi,
-  oods,
-  postman,
   githubo,
   git,
   github,
@@ -137,9 +114,7 @@ export {
   stakeligames,
   stakeligamesDark,
   orchardcore,
-  squidex,
   dotneteshop,
-  cwc,
   terii,
   docker,
   kafka,

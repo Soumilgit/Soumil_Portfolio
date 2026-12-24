@@ -1,13 +1,15 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { Suspense, useRef, useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useForm, ValidationError } from "@formspree/react"; 
 import { slideIn } from "../utils/motion";
-import { ComputersCanvas } from "./canvas"; 
 import { SectionWrapper } from "../hoc"; 
 import { useTheme } from "../context/ThemeContext";
 
+const ComputersCanvas = React.lazy(() => import("./canvas/Computers"));
+
 const Contact = () => {
   const formRef = useRef();
+  const computerRef = useRef(null);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -16,32 +18,42 @@ const Contact = () => {
   });
   const [errors, setErrors] = useState({});
   const [shouldAnimateComputer, setShouldAnimateComputer] = useState(false);
+  const [shouldLoadComputer, setShouldLoadComputer] = useState(false);
   const { isLightMode } = useTheme();
   
   const [state, handleSubmit] = useForm("mdkgeenj");  
 
+  useEffect(() => {
+    const computerElement = computerRef.current;
+    if (!computerElement) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldLoadComputer(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" }
+    );
+
+    observer.observe(computerElement);
+    return () => observer.disconnect();
+  }, []);
+
   // Scroll detection to trigger computer animation
   useEffect(() => {
-    const handleScroll = () => {
-      // Get the certifications section element
-      const certSection = document.querySelector('#certf');
-      if (certSection) {
-        const rect = certSection.getBoundingClientRect();
-        // Trigger animation only when certifications section is completely scrolled past
-        const isPastCertifications = rect.bottom < 0;
-        setShouldAnimateComputer(isPastCertifications);
-      }
-    };
+    const certSection = document.querySelector("#certf");
+    if (!certSection) return;
 
-    // Initial check
-    handleScroll();
-    
-    // Add scroll listener
-    window.addEventListener('scroll', handleScroll);
-    
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
+    const observer = new IntersectionObserver(([entry]) => {
+      setShouldAnimateComputer(
+        !entry.isIntersecting && entry.boundingClientRect.bottom < 0
+      );
+    });
+
+    observer.observe(certSection);
+    return () => observer.disconnect();
   }, []);
 
   const validateForm = () => {
@@ -112,10 +124,10 @@ const Contact = () => {
             >
               <label className="flex flex-col">
                 <span style={{ color: "#37b54a", fontWeight: "bold", fontFamily: "'Orbitron', sans-serif" }}>
-                  USERNAME <span style ={{ color: "red" }}>*</span>
+                  NAME <span style ={{ color: "red" }}>*</span>
                 </span>
                 <input type="text" name="name" value={form.name} onChange={handleChange} required
-                  placeholder="Enter Codename..."
+                  placeholder="Your name"
                   style={{ background: "transparent", border: "1px solid #4b5563", color: "#e5e7eb", padding: "10px", borderRadius: "5px", outline: "none", fontFamily: "'Orbitron', sans-serif", width: "100%" }}
                 />
                 {errors.name && <p style={{ color: "red", fontSize: "12px" }}>{errors.name}</p>}
@@ -163,11 +175,26 @@ const Contact = () => {
         )}
       </div>
 
-       <motion.div 
+       <motion.div
+         ref={computerRef}
          variants={slideIn("right", "tween", 0.05, 0.1)}
          className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
        >
-         <ComputersCanvas shouldAutoRotate={shouldAnimateComputer} isLightMode={isLightMode} />
+         {shouldLoadComputer ? (
+           <Suspense
+             fallback={
+               <div role="status" className="flex h-full w-full items-center justify-center text-white/70">
+                 Loading 3D scene...
+               </div>
+             }
+           >
+             <ComputersCanvas shouldAutoRotate={shouldAnimateComputer} isLightMode={isLightMode} />
+           </Suspense>
+         ) : (
+           <div className="flex h-full w-full items-center justify-center text-white/70" aria-hidden="true">
+             Interactive 3D scene
+           </div>
+         )}
        </motion.div>
     </div>
   );

@@ -6,9 +6,9 @@ import { certificates } from "../constants";
 import { textVariant, simpleFadeIn } from "../utils/motion"; // Use simpleFadeIn!
 
 // Import certificate images
-import oods from "../assets/oods.png";
-import postman from "../assets/postman.png";
-import jsi from "../assets/jsi.png"; 
+import oods from "../assets/oods.webp";
+import postman from "../assets/postman.webp";
+import jsi from "../assets/jsi.webp";
 import { useTheme } from "../context/ThemeContext";
 
 const icons = [oods, postman, jsi];
@@ -38,7 +38,7 @@ const CertificationCard = ({ index, name, description, link }) => {
       
       <div className="flex items-center justify-center">
         <div className="w-16 h-16 bg-black p-2 rounded-full flex items-center justify-center">
-          <img src={activeIcons[index]} alt={name} className={`w-10 h-10 object-contain ${isOodsDark ? "invert" : ""}`} />
+          <img src={activeIcons[index]} alt={name} width="40" height="40" className={`w-10 h-10 object-contain ${isOodsDark ? "invert" : ""}`} loading="lazy" decoding="async" />
         </div>
       </div>
       

@@ -4,7 +4,6 @@ import { ThemeProvider } from "./context/ThemeContext";
 
 import {
   Hero,
-  About,
   Contact,
   Experience,
   OpenSource,
@@ -21,6 +20,7 @@ const App = () => {
       <ThemeProvider>
       <BrowserRouter>
         <div className='app-shell relative z-0 bg-primary'>
+          <main>
           <div
             className='hero-backdrop bg-hero-pattern bg-cover bg-fixed bg-no-repeat bg-center'
             style={{
@@ -34,7 +34,6 @@ const App = () => {
           <div className='relative z-0'>
             <StarsCanvas />
             <div className='relative z-10'>
-              <About setAboutLoaded={() => {}} />
               <Experience />
               <OpenSource />
               <Heatmap />
@@ -43,6 +42,7 @@ const App = () => {
               <Contact />
             </div>
           </div>
+          </main>
         </div>
       </BrowserRouter>
       </ThemeProvider>
