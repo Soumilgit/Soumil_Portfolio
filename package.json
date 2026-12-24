@@ -27,13 +27,13 @@
     "react-fast-marquee": "^1.6.5",
     "react-github-calendar": "^4.5.10",
     "react-icons": "^5.5.0",
-    "react-router-dom": "^6.30.6",
+    "react-router-dom": "^7.18.7",
     "react-tilt": "^1.0.2",
     "react-toastify": "^11.0.3",
     "react-vertical-timeline-component": "^3.6.0",
     "three": "^0.149.0",
     "typewriter-effect": "^2.21.0",
-    "vercel": "^62.4.0"
+    "vercel": "^69.7.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.27",
@@ -42,6 +42,6 @@
     "autoprefixer": "^10.4.13",
     "postcss": "^8.5.25",
     "tailwindcss": "^3.2.6",
-    "vite": "^8.3.5"
+    "vite": "^8.4.5"
   }
 }
