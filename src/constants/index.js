@@ -94,8 +94,8 @@ const experiences = [
      iconBg: "#E6DEDD",
      date: "July 2026 - Present",
      points: [
-       "Onboarded as a full-stack .NET engineer, configured development environments and agile workflows.",
-       "Contributing to full-stack .NET development using C# & MVC alongside AI agent automations.",
+       "Working on full-stack .NET development using C#, MVC, REST & Postgres.",
+       "Built an AI agent for Outlook follow-ups, escalation & closure with Power Automate.",
      ],
 
   },

@@ -70,7 +70,7 @@ const Experience = () => {
         className="mx-auto w-fit px-6 py-4 mt-10 bg-black/80 rounded-xl backdrop-blur-md"
 >
   <h2 className={`${styles.sectionHeadText} text-center text-white`}>
-    Work Experience
+    Experience
   </h2>
 </motion.div>
 
